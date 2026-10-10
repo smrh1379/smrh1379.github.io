@@ -1,0 +1,81 @@
+{
+  "certificates": [
+    {
+      "title": "Neural Networks and Deep Learning",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2022-12-18",
+      "credentialId": "6LE3EBQAFJX8",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/6LE3EBQAFJX8",
+      "image": "assets/certificates/6LE3EBQAFJX8.jpg",
+      "assetType": "certificatePreview",
+      "sourceUrl": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~6LE3EBQAFJX8/CERTIFICATE_LANDING_PAGE~6LE3EBQAFJX8.jpeg",
+      "status": "Downloaded from the official Coursera verification page's og:image; image visibly matches the holder, course, date, and credential ID."
+    },
+    {
+      "title": "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-08-10",
+      "credentialId": "5MNHTKYGMHLZ",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/5MNHTKYGMHLZ",
+      "image": "assets/certificates/5MNHTKYGMHLZ.jpg",
+      "assetType": "certificatePreview",
+      "status": "Downloaded from the official Coursera verification page's og:image; image visibly matches the holder, course, date, and credential ID.",
+      "sourceUrl": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~5MNHTKYGMHLZ/CERTIFICATE_LANDING_PAGE~5MNHTKYGMHLZ.jpeg"
+    },
+    {
+      "title": "Structuring Machine Learning Projects",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-08-07",
+      "credentialId": "BX9TGB2ENPVN",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/BX9TGB2ENPVN",
+      "image": "assets/certificates/BX9TGB2ENPVN.jpg",
+      "assetType": "certificatePreview",
+      "sourceUrl": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~BX9TGB2ENPVN/CERTIFICATE_LANDING_PAGE~BX9TGB2ENPVN.jpeg",
+      "status": "Downloaded from the official Coursera verification page's og:image; image visibly matches the holder, course, date, and credential ID."
+    },
+    {
+      "title": "Sequence Models",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-07-29",
+      "credentialId": "Q8MYXKQU3G2F",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/Q8MYXKQU3G2F",
+      "image": "assets/certificates/Q8MYXKQU3G2F.jpg",
+      "assetType": "certificatePreview",
+      "sourceUrl": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~Q8MYXKQU3G2F/CERTIFICATE_LANDING_PAGE~Q8MYXKQU3G2F.jpeg",
+      "status": "Downloaded from the official Coursera verification page's og:image; image visibly matches the holder, course, date, and credential ID."
+    },
+    {
+      "title": "Convolutional Neural Networks",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-08-18",
+      "credentialId": "TWUVVGKHVCZF",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/TWUVVGKHVCZF",
+      "image": "assets/certificates/TWUVVGKHVCZF.jpg",
+      "assetType": "certificatePreview",
+      "sourceUrl": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~TWUVVGKHVCZF/CERTIFICATE_LANDING_PAGE~TWUVVGKHVCZF.jpeg",
+      "status": "Downloaded from the official Coursera verification page's og:image; image visibly matches the holder, course, date, and credential ID."
+    },
+    {
+      "title": "AI for Medical Diagnosis",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2024-09-16",
+      "credentialId": "YW7RXEACR9UZ",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/YW7RXEACR9UZ",
+      "image": "assets/certificates/YW7RXEACR9UZ.jpg",
+      "assetType": "certificatePreview",
+      "sourceUrl": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~YW7RXEACR9UZ/CERTIFICATE_LANDING_PAGE~YW7RXEACR9UZ.jpeg",
+      "status": "Downloaded from the official Coursera verification page's og:image; image visibly matches the holder, course, date, and credential ID."
+    },
+    {
+      "title": "Introduction to Deep Learning with PyTorch",
+      "issuer": "DataCamp",
+      "date": "2024-08-30",
+      "credentialId": "20d7211e952506c54c8e2cf46189e4e4354aa51d",
+      "verifyUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/20d7211e952506c54c8e2cf46189e4e4354aa51d",
+      "image": "assets/certificates/20d7211e952506c54c8e2cf46189e4e4354aa51d.png",
+      "assetType": "shareBadge",
+      "sourceUrl": "https://www.datacamp.com/statement-of-accomplishment/badge/course/20d7211e952506c54c8e2cf46189e4e4354aa51d.png",
+      "status": "Downloaded from the official DataCamp statement page. Its public record lists learner “Mohammadreza Hosseini” (without “Seyed”) and completedAt 2024-08-30 13:34 UTC (the brief said Sep 2024); the exposed PNG is a course-completion share badge, not a full statement image or PDF."
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "person": {
+    "name": "Mohammadreza Hosseini",
+    "fullName": "Seyed Mohammadreza Hosseini",
+    "role": "Software Engineer & AI Researcher",
+    "email": "smrh1379@gmail.com",
+    "phone": "+98 912 034 2792",
+    "phoneLink": "+989120342792",
+    "github": "https://github.com/smrh1379",
+    "linkedin": "https://www.linkedin.com/in/seyed-mohammadreza-hosseini-8800b919a/",
+    "location": "Tehran, Iran"
+  },
+  "projects": [
+    {
+      "id": "flowable-studio",
+      "title": "Flowable Studio",
+      "kind": "Applied AI · Workflow systems",
+      "summary": "Turn a process described in Persian or English into a versioned, inspectable workflow.",
+      "tags": [
+        "LangGraph",
+        "FastAPI",
+        "React",
+        "PostgreSQL"
+      ],
+      "illustration": "flowable",
+      "featured": true,
+      "lede": "A process-design workspace that connects natural-language requests to executable BPMN, Java generation, and an auditable runtime.",
+      "sections": [
+        {
+          "title": "The problem",
+          "text": "Business processes are often explained in everyday language, while execution requires precise, reviewable structure. The interface supports requests in both Persian and English and keeps the result available for inspection."
+        },
+        {
+          "title": "The approach",
+          "text": "Specialized LangGraph agents route the intent, generate or edit BPMN, validate the process, and self-correct when checks fail. The workflow also generates Java for process implementation."
+        },
+        {
+          "title": "System design",
+          "text": "A React interface connects to Python and FastAPI services with PostgreSQL-backed version history. Flowable execution, runtime monitoring, and audit logging make each process change traceable."
+        },
+        {
+          "title": "Engineering focus",
+          "text": "Custom graph layout and edge routing reduce node collisions and keep generated process diagrams readable as they change."
+        }
+      ]
+    },
+    {
+      "id": "copper-observatory",
+      "title": "Copper Observatory",
+      "kind": "Data engineering · Dashboard",
+      "summary": "A clear view over commodity and exchange-rate feeds, with the ingestion machinery made dependable.",
+      "tags": [
+        "Python",
+        "Celery",
+        "Redis",
+        "Next.js"
+      ],
+      "illustration": "copper",
+      "lede": "A data pipeline and dashboard for collecting, normalizing, and exploring commodity prices and exchange rates across sources.",
+      "sections": [
+        {
+          "title": "Collection",
+          "text": "Python scrapers built with Playwright and API clients retrieve source data. Source-specific formats are normalized before they enter the shared record model."
+        },
+        {
+          "title": "Scheduled ingestion",
+          "text": "Celery workers use Redis for scheduled collection. PostgreSQL stores timestamped records so the dashboard can query a history rather than only the latest value."
+        },
+        {
+          "title": "Product surface",
+          "text": "A Next.js dashboard uses FastAPI endpoints for current and historical views. Docker services package the application and workers for consistent operation."
+        },
+        {
+          "title": "In this page",
+          "text": "The chart above is a local interaction demo with invented sample index values. It is not connected to Copper Observatory, a market feed, or real prices."
+        }
+      ]
+    },
+    {
+      "id": "battery-soc-kan",
+      "title": "Battery state estimation",
+      "kind": "Research · Edge inference",
+      "summary": "QSR-aware Kolmogorov–Arnold Networks for battery state-of-charge estimation and dependable deployment.",
+      "tags": [
+        "KAN",
+        "ESP32-S3",
+        "Reliability"
+      ],
+      "illustration": "research",
+      "lede": "Research at ESRLab, Sharif University of Technology, on battery state-of-charge estimation and fault-tolerant sensing.",
+      "sections": [
+        {
+          "title": "Estimation models",
+          "text": "Developed Kolmogorov–Arnold Network (KAN) models for lithium-ion battery state-of-charge estimation, with the aim of improving battery-management reliability."
+        },
+        {
+          "title": "Fault-tolerant methods",
+          "text": "Designed and implemented estimators that continue to estimate battery charge when one sensor input is faulty. Accuracy and robustness were evaluated across battery datasets and simulated sensor-fault scenarios."
+        },
+        {
+          "title": "Embedded inference",
+          "text": "Deployed neural estimators on ESP32-S3 and measured inference latency relative to the sampling deadline."
+        },
+        {
+          "title": "Research setting",
+          "text": "ESRLab, Sharif University of Technology · October 2023–Present · Supervisor: Alireza Ejlali. The associated manuscript is in preparation."
+        }
+      ]
+    },
+    {
+      "id": "fault-tolerant-control",
+      "title": "Fault-tolerant air–fuel control",
+      "kind": "Control systems · Technical project",
+      "summary": "An active fault-tolerant neural controller with fault detection and isolation in MATLAB/Simulink.",
+      "tags": [
+        "ANN",
+        "MATLAB",
+        "Simulink"
+      ],
+      "illustration": "control",
+      "lede": "A technical project on active fault-tolerant control of the air–fuel ratio using an artificial neural network.",
+      "sections": [
+        {
+          "title": "Control objective",
+          "text": "The project explores neural control for air–fuel ratio regulation and how the controller responds when a fault is identified."
+        },
+        {
+          "title": "Fault handling",
+          "text": "Fault detection and isolation are part of the control design, alongside the active fault-tolerant response."
+        },
+        {
+          "title": "Implementation",
+          "text": "The system was modeled and evaluated in MATLAB/Simulink, with fault detection, isolation, and active response considered as parts of the control design."
+        }
+      ]
+    },
+    {
+      "id": "dsm5-retrieval-qa",
+      "title": "DSM-5 retrieval QA",
+      "kind": "Applied AI · Retrieval",
+      "summary": "A retrieval-based question-answering prototype with reranking and explicit retrieval-quality evaluation.",
+      "tags": [
+        "LangChain",
+        "FAISS",
+        "ColBERT",
+        "RAGAS"
+      ],
+      "illustration": "retrieval",
+      "lede": "A technical retrieval question-answering project over DSM-5 material, built to examine grounded retrieval and answer quality.",
+      "sections": [
+        {
+          "title": "Retrieval path",
+          "text": "LangChain and FAISS support retrieval, with ColBERT used for reranking the candidate context."
+        },
+        {
+          "title": "Evaluation",
+          "text": "RAGAS was used to evaluate faithfulness and context precision."
+        },
+        {
+          "title": "Scope",
+          "text": "This was a technical project rather than a clinical product or service."
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "AI Software Engineer",
+      "organization": "Rasha Mehr Nikan",
+      "date": "October 2025–Present",
+      "details": "Build Flowable Studio for Persian- and English-language BPMN generation and editing, plus Copper Observatory for commodity and exchange-rate data ingestion and exploration. Work spans Python, FastAPI, React, PostgreSQL, LangGraph, Next.js, Celery, Redis, Playwright, and Docker."
+    }
+  ],
+  "research": [
+    {
+      "title": "Battery state-of-charge estimation and fault tolerance",
+      "organization": "ESRLab · Sharif University of Technology",
+      "date": "October 2023–Present",
+      "supervisor": "Supervisor: Alireza Ejlali",
+      "question": "Can neural state-of-charge estimates remain useful when a current sensor fails, and how do they fit an embedded sampling budget?",
+      "method": "Developed Kolmogorov–Arnold Network models for lithium-ion battery state-of-charge estimation, then evaluated model accuracy and robustness across battery datasets and simulated sensor-fault scenarios.",
+      "contribution": "Designed and implemented estimators that continue when one sensor input is faulty. Separately deployed neural estimators on ESP32-S3 and measured inference latency relative to the sampling deadline.",
+      "description": "Research on QSR-aware KANs for lithium-ion battery state-of-charge estimation, sensor-fault tolerance, and embedded inference.",
+      "status": "Ongoing · October 2023–present",
+      "id": "battery-soc-kan"
+    },
+    {
+      "id": "sign-language-generation",
+      "title": "Sign-language generation",
+      "organization": "QCRI / Sharif University of Technology · Remote",
+      "date": "October 2024–Present",
+      "supervisor": "Supervisor: Ehsaneddin Asgari",
+      "description": "Researching visual and large language models for sign-language recognition, and fine-tuning Qwen 3.5 for understanding and generation with SMPL-X body models.",
+      "question": "How might language and visual models support sign-language recognition and generation while representing spatial gesture?",
+      "method": "Researching visual and large language models for sign-language recognition and generation, using SMPL-X body models to represent spatial and gesture information.",
+      "contribution": "Fine-tuning Qwen 3.5 for sign-language understanding and generation with SMPL-X body-model representation.",
+      "status": "Ongoing · October 2024–present"
+    },
+    {
+      "id": "uav-navigation",
+      "title": "UAV navigation with deep reinforcement learning",
+      "organization": "RoIAA Lab · Shahid Beheshti University",
+      "date": "June 2022–February 2023",
+      "supervisor": "Supervisor: Armin Salimi Badr",
+      "description": "Investigated D3QN-based UAV navigation in AirSim, benchmarked reinforcement-learning algorithms, and refined the navigation reward function. Completed the undergraduate thesis project within six months and received full marks for the thesis.",
+      "question": "How can reinforcement-learning agents learn useful navigation policies for simulated UAV flight?",
+      "method": "Implemented Dueling Double Deep Q-Network (D3QN) navigation in Microsoft AirSim and benchmarked alternative reinforcement-learning algorithms.",
+      "contribution": "Refined the navigation reward function, selected AirSim after prior Webots coursework, and completed the undergraduate thesis project within six months; received full marks for the thesis.",
+      "status": "Completed · February 2023"
+    }
+  ],
+  "manuscript": {
+    "title": "QSR-Aware KAN for Lithium-Ion Battery State-of-Charge Estimation",
+    "authors": "Seyed Mohammadreza Hosseini, Yasamin Tavakoli, Amin Foshati, and Alireza Ejlali",
+    "status": "In preparation"
+  },
+  "education": [
+    {
+      "title": "M.Sc. Computer Engineering — Architecture",
+      "organization": "Sharif University of Technology",
+      "date": "September 2023–September 2026",
+      "details": "GPA 18.8/20"
+    },
+    {
+      "title": "B.Sc. Computer Engineering",
+      "organization": "Shahid Beheshti University",
+      "date": "September 2018–February 2023",
+      "details": "GPA 17.69/20"
+    }
+  ],
+  "teaching": [
+    {
+      "title": "Teaching Assistant & Lab Instructor",
+      "organization": "Sharif University of Technology",
+      "date": "January 2024–August 2025",
+      "details": "Computer architecture, digital systems, fault tolerance, Low Power System Design, Interface Circuits, and operating systems."
+    },
+    {
+      "title": "Artificial Intelligence Teaching Assistant",
+      "organization": "Amirkabir University of Technology",
+      "date": "January 2025–August 2025",
+      "details": "Artificial intelligence."
+    },
+    {
+      "title": "Cryptocurrencies Teaching Assistant",
+      "organization": "Shahid Beheshti University",
+      "date": "September 2022–January 2023",
+      "details": "Cryptocurrencies."
+    }
+  ],
+  "honors": [
+    {
+      "title": "Ranked 88th in the M.Sc. entrance examination",
+      "organization": "Among more than 15,000 candidates",
+      "date": "March 2023"
+    },
+    {
+      "title": "Top 3% in the national B.Sc. entrance examination",
+      "organization": "Among more than 134,000 candidates",
+      "date": "June 2018"
+    },
+    {
+      "title": "Tuition waiver",
+      "organization": "Sharif University of Technology",
+      "date": ""
+    }
+  ],
+  "tests": [
+    {
+      "title": "TOEFL iBT 108",
+      "organization": "Reading 29 · Listening 30 · Speaking 23 · Writing 26",
+      "date": "October 2025"
+    },
+    {
+      "title": "GRE 316",
+      "organization": "Quantitative 165 · Verbal 151",
+      "date": "November 2024"
+    }
+  ],
+  "skills": [
+    "Python",
+    "MATLAB",
+    "C++",
+    "SQL",
+    "JavaScript",
+    "PyTorch",
+    "TensorFlow",
+    "Keras",
+    "scikit-learn",
+    "NumPy",
+    "Pandas",
+    "OpenCV",
+    "ONNX Runtime",
+    "Simulink",
+    "AirSim",
+    "Webots",
+    "ESP32-S3",
+    "Keil",
+    "Proteus",
+    "Quartus",
+    "VHDL",
+    "Verilog",
+    "LangGraph",
+    "LangChain",
+    "RAG",
+    "FAISS",
+    "ColBERT",
+    "RAGAS",
+    "FastAPI",
+    "PostgreSQL",
+    "TimescaleDB",
+    "Celery",
+    "Redis",
+    "Playwright",
+    "Docker",
+    "Git"
+  ],
+  "technicalAbilities": [
+    {
+      "title": "Machine learning & language systems",
+      "description": "Design and evaluate neural and retrieval workflows, from model pipelines to agent-led process generation and grounded question answering.",
+      "tools": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "scikit-learn",
+        "NumPy",
+        "Pandas",
+        "OpenCV",
+        "ONNX Runtime",
+        "LangGraph",
+        "LangChain",
+        "RAG",
+        "FAISS",
+        "ColBERT",
+        "RAGAS"
+      ],
+      "evidence": [
+        {
+          "projectId": "dsm5-retrieval-qa",
+          "label": "DSM-5 retrieval QA"
+        },
+        {
+          "projectId": "flowable-studio",
+          "label": "Flowable Studio"
+        },
+        {
+          "projectId": "battery-soc-kan",
+          "label": "Battery estimation research"
+        }
+      ]
+    },
+    {
+      "title": "Dependable embedded & control",
+      "description": "Model control behavior, study fault response, and implement neural inference for embedded systems with explicit timing constraints.",
+      "tools": [
+        "MATLAB",
+        "Simulink",
+        "ESP32-S3",
+        "Keil",
+        "Proteus",
+        "Quartus",
+        "VHDL",
+        "Verilog"
+      ],
+      "evidence": [
+        {
+          "projectId": "battery-soc-kan",
+          "label": "Battery estimation & fault tolerance"
+        },
+        {
+          "projectId": "fault-tolerant-control",
+          "label": "Air–fuel fault-tolerant control"
+        }
+      ]
+    },
+    {
+      "title": "Data & software systems",
+      "description": "Build API-backed applications and data paths that collect, normalize, schedule, store, and expose records for inspection.",
+      "tools": [
+      "React",
+      "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "TimescaleDB",
+        "Celery",
+        "Redis",
+        "Playwright",
+        "Docker",
+        "Git"
+      ],
+      "evidence": [
+        {
+          "projectId": "copper-observatory",
+          "label": "Copper Observatory"
+        },
+        {
+          "projectId": "flowable-studio",
+          "label": "Flowable Studio"
+        }
+      ]
+    },
+    {
+      "title": "Programming & simulation foundation",
+      "description": "Move between implementation and simulation across software, reinforcement-learning benchmarks, and hardware-oriented systems work.",
+      "tools": [
+        "Python",
+        "C++",
+        "SQL",
+        "JavaScript",
+        "AirSim",
+        "Webots"
+      ],
+      "evidence": [
+        {
+          "researchId": "uav-navigation",
+          "label": "UAV navigation thesis"
+        },
+        {
+          "projectId": "battery-soc-kan",
+          "label": "Battery estimation research"
+        },
+        {
+          "projectId": "copper-observatory",
+          "label": "Copper Observatory"
+        }
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Neural Networks and Deep Learning",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2022-12-18",
+      "credentialId": "6LE3EBQAFJX8",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/6LE3EBQAFJX8",
+      "mark": "NN",
+      "assetType": "certificatePreview"
+    },
+    {
+      "title": "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-08-10",
+      "credentialId": "5MNHTKYGMHLZ",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/5MNHTKYGMHLZ",
+      "mark": "NN",
+      "assetType": "certificatePreview"
+    },
+    {
+      "title": "Structuring Machine Learning Projects",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-08-07",
+      "credentialId": "BX9TGB2ENPVN",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/BX9TGB2ENPVN",
+      "mark": "ML",
+      "assetType": "certificatePreview"
+    },
+    {
+      "title": "Sequence Models",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-07-29",
+      "credentialId": "Q8MYXKQU3G2F",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/Q8MYXKQU3G2F",
+      "mark": "SEQ",
+      "assetType": "certificatePreview"
+    },
+    {
+      "title": "Convolutional Neural Networks",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2023-08-18",
+      "credentialId": "TWUVVGKHVCZF",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/TWUVVGKHVCZF",
+      "mark": "CNN",
+      "assetType": "certificatePreview"
+    },
+    {
+      "title": "AI for Medical Diagnosis",
+      "issuer": "DeepLearning.AI via Coursera",
+      "date": "2024-09-16",
+      "credentialId": "YW7RXEACR9UZ",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/YW7RXEACR9UZ",
+      "mark": "AI",
+      "assetType": "certificatePreview"
+    },
+    {
+      "title": "Introduction to Deep Learning with PyTorch",
+      "issuer": "DataCamp",
+      "date": "2024-08-30",
+      "credentialId": "20d7211e952506c54c8e2cf46189e4e4354aa51d",
+      "verifyUrl": "https://www.datacamp.com/completed/statement-of-accomplishment/course/20d7211e952506c54c8e2cf46189e4e4354aa51d",
+      "mark": "PT",
+      "assetType": "shareBadge"
+    }
+  ]
+}

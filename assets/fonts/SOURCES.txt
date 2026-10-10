@@ -1,0 +1,13 @@
+Manrope
+  File: Manrope-Variable.ttf
+  Source: https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf
+  Upstream directory: https://github.com/google/fonts/tree/main/ofl/manrope
+  License: Manrope-OFL.txt (SIL Open Font License 1.1)
+  Metadata check: variable weight axis, 200–800.
+
+IBM Plex Mono
+  File: IBMPlexMono-Regular.woff2
+  Source: https://raw.githubusercontent.com/IBM/plex/master/packages/plex-mono/fonts/complete/woff2/IBMPlexMono-Regular.woff2
+  Upstream package: https://github.com/IBM/plex/tree/master/packages/plex-mono
+  License: Plex-OFL.txt (SIL Open Font License 1.1)
+  Metadata check: regular weight.
