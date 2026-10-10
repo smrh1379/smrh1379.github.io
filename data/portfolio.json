@@ -190,10 +190,10 @@
       "organization": "QCRI / Sharif University of Technology · Remote",
       "date": "October 2024–Present",
       "supervisor": "Supervisor: Ehsaneddin Asgari",
-      "description": "Researching visual and large language models for sign-language recognition, and fine-tuning Qwen 3.5 for understanding and generation with SMPL-X body models.",
+      "description": "Training a neural model to represent sign-language motion and preparing data for supervised fine-tuning of vision-language models (VLMs), using SMPL-X body representations.",
       "question": "How might language and visual models support sign-language recognition and generation while representing spatial gesture?",
-      "method": "Researching visual and large language models for sign-language recognition and generation, using SMPL-X body models to represent spatial and gesture information.",
-      "contribution": "Fine-tuning Qwen 3.5 for sign-language understanding and generation with SMPL-X body-model representation.",
+      "method": "Training a neural model to represent sign-language motion and preparing data for supervised fine-tuning of vision-language models (VLMs), using SMPL-X body representations.",
+      "contribution": "Training a neural model to represent sign-language motion and preparing data for supervised fine-tuning of vision-language models (VLMs), using SMPL-X body representations.",
       "status": "Ongoing · October 2024–present"
     },
     {
