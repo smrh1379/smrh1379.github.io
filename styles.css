@@ -99,8 +99,9 @@ h1 em {letter-spacing:-.025em}
 .sculpture {position:relative;width:100%;height:100%;min-height:clamp(390px,min(40vw,63svh),755px);display:grid;place-items:center}
 .sculpture::before {content:'';position:absolute;width:68%;height:6%;bottom:-2%;background:#0009;filter:blur(17px);border-radius:50%}
 [data-theme=light] .sculpture::before {opacity:.27}
-.sculpture img {position:absolute;width:106%;height:106%;object-fit:contain;transform:translateX(3%);user-select:none;pointer-events:none}
+.sculpture :is(img,canvas) {position:absolute;width:106%;height:106%;object-fit:contain;transform:translateX(3%);user-select:none;pointer-events:none}
 .sculpture img {transition:opacity .8s ease,scale .9s ease}
+.sculpture.rendering img {opacity:0;transition:none}
 .sculpture img[aria-hidden=true] {opacity:0;scale:.97}
 #rotation .icon {stroke-width:2.3}
 .socials {gap:22px;color:var(--soft)}
@@ -292,7 +293,7 @@ textarea {background:var(--panel);border:1px solid var(--line);color:var(--ink);
   .primary {padding:14px 18px}
   .cv {gap:7px}
   .sculpture {width:100%;height:clamp(264px,77vw,415px);margin-top:6px}
-  .sculpture img {width:100%;height:100%;left:-3%}
+  .sculpture :is(img,canvas) {width:100%;height:100%;left:-3%}
   .sculpture::before {width:55%;filter:blur(12px)}
   .controls,.socials {grid-column:1;grid-row:3}
   .socials {gap:17px;justify-self:start}
@@ -326,11 +327,13 @@ textarea {background:var(--panel);border:1px solid var(--line);color:var(--ink);
   .kicker {font-size:9px;gap:7px}
   .actions {font-size:13px;gap:17px}
   .primary {padding:13px 14px;gap:9px}
+  .links {gap:14px}
+  .cover .meta {font-size:9px;letter-spacing:.05em}
+}
+@media(max-width:410px) {
   .track {width:18px}
   .socials {gap:13px}
-  .links {gap:14px}
   .position {gap:5px}
-  .cover .meta {font-size:9px;letter-spacing:.05em}
 }
 @media(max-width:365px) {
   .position {display:none}

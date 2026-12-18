@@ -205,7 +205,25 @@ let inView = false;
 let slideTimer;
 let current = 0;
 
+let renderer;
+let triedRenderer = false;
+function syncSculpture() {
+  const visible = inView && !document.hidden;
+  if (playing && visible && !triedRenderer) {
+    triedRenderer = true;
+    try {
+      renderer = window.createSculptures?.(sculpture, frames, () => { renderer = null; });
+    } catch (error) {
+      console.warn("Using pre-rendered sculptures", error);
+    }
+  }
+  if (!renderer) return;
+  renderer.show(current, !reducedMotion.matches);
+  renderer.play(playing && visible);
+}
+
 function scheduleSlide() {
+  syncSculpture();
   clearTimeout(slideTimer);
   if (playing && inView && !document.hidden) {
     slideTimer = setTimeout(() => changeForm(1), slideDuration);
@@ -225,7 +243,7 @@ function changeForm(step) {
   const next = (current + step + frames.length) % frames.length;
   const image = frames[next];
   // Keep the current artwork visible on slow connections.
-  if (image.complete && image.naturalWidth) {
+  if (renderer || (image.complete && image.naturalWidth)) {
     frames[current].setAttribute("aria-hidden", "true");
     image.removeAttribute("aria-hidden");
     current = next;
