@@ -195,34 +195,71 @@ tick();
 setInterval(tick, 15000);
 $("#year").textContent = new Date().getFullYear();
 
-const forms = [
-  ["ring", "A twisted loop of graphite and gold fins"],
-  ["tower", "A stack of graphite plates twisting around a gold core"],
-  ["knot", "Three interlocking folds of brass and graphite"]
-];
+const sculpture = $(".sculpture");
+const frames = $$("img", sculpture);
+const rotation = $("#rotation");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const slideDuration = 6000;
+let playing = !reducedMotion.matches;
+let inView = false;
+let slideTimer;
 let current = 0;
+
+function scheduleSlide() {
+  clearTimeout(slideTimer);
+  if (playing && inView && !document.hidden) {
+    slideTimer = setTimeout(() => changeForm(1), slideDuration);
+  }
+}
+
+function updatePlayback() {
+  const label = playing ? "Pause slideshow" : "Play slideshow";
+  rotation.setAttribute("aria-label", label);
+  rotation.title = label;
+  $("path", rotation).setAttribute("d", playing ? "M8 5v14M16 5v14" : "M7 4l12 8-12 8Z");
+  sculpture.setAttribute("aria-live", playing ? "off" : "polite");
+  scheduleSlide();
+}
+
 function changeForm(step) {
-  current = (current + step + forms.length) % forms.length;
-  const [name, description] = forms[current];
-  const image = new Image();
-  image.alt = description;
-  image.className = "new";
-  image.onload = () => {
-    if (forms[current][0] !== name) return;
-    $(".sculpture").replaceChildren(image);
+  const next = (current + step + frames.length) % frames.length;
+  const image = frames[next];
+  // Keep the current artwork visible on slow connections.
+  if (image.complete && image.naturalWidth) {
+    frames[current].setAttribute("aria-hidden", "true");
+    image.removeAttribute("aria-hidden");
+    current = next;
     $("#slide").textContent = String(current + 1).padStart(2, "0");
     $(".track").style.setProperty("--offset", `${100 * current}%`);
-  };
-  image.src = `assets/forms/${name}.webp`;
+  }
+  scheduleSlide();
 }
-$$(".controls button").forEach((button, i) => button.onclick = () => changeForm(i ? 1 : -1));
+
+rotation.onclick = () => {
+  playing = !playing;
+  updatePlayback();
+};
+reducedMotion.addEventListener("change", () => {
+  playing = !reducedMotion.matches;
+  updatePlayback();
+});
+document.addEventListener("visibilitychange", scheduleSlide);
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  scheduleSlide();
+}).observe(sculpture);
+updatePlayback();
+
+$$(".controls [data-step]").forEach(button => {
+  button.onclick = () => changeForm(Number(button.dataset.step));
+});
 $(".controls").onkeydown = event => {
   if (event.key === "ArrowLeft") changeForm(-1);
   if (event.key === "ArrowRight") changeForm(1);
 };
 let start;
-$(".sculpture").ontouchstart = event => start = event.touches[0];
-$(".sculpture").ontouchend = event => {
+sculpture.ontouchstart = event => start = event.touches[0];
+sculpture.ontouchend = event => {
   const end = event.changedTouches[0];
   if (start && Math.abs(end.clientX - start.clientX) > Math.max(40,Math.abs(end.clientY - start.clientY))) {
     changeForm(end.clientX < start.clientX ? 1 : -1);

@@ -100,8 +100,9 @@ h1 em {letter-spacing:-.025em}
 .sculpture::before {content:'';position:absolute;width:68%;height:6%;bottom:-2%;background:#0009;filter:blur(17px);border-radius:50%}
 [data-theme=light] .sculpture::before {opacity:.27}
 .sculpture img {position:absolute;width:106%;height:106%;object-fit:contain;transform:translateX(3%);user-select:none;pointer-events:none}
-@keyframes arrive {from {opacity:.05;transform:translate(3%,2%) scale(.97)}}
-.sculpture img.new {animation:arrive .5s ease-out}
+.sculpture img {transition:opacity .8s ease,scale .9s ease}
+.sculpture img[aria-hidden=true] {opacity:0;scale:.97}
+#rotation .icon {stroke-width:2.3}
 .socials {gap:22px;color:var(--soft)}
 .socials a {display:grid;place-items:center;height:44px;font-size:17px}
 .location {gap:10px;color:var(--muted);letter-spacing:.08em}
@@ -330,6 +331,9 @@ textarea {background:var(--panel);border:1px solid var(--line);color:var(--ink);
   .links {gap:14px}
   .position {gap:5px}
   .cover .meta {font-size:9px;letter-spacing:.05em}
+}
+@media(max-width:365px) {
+  .position {display:none}
 }
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}

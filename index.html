@@ -9,11 +9,11 @@
   <link rel="icon" href="assets/mh.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/InstrumentSerif-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem("hosseini-theme") || "dark" } catch {}
   </script>
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
     <script type="application/ld+json" id="profile-schema">{"@context":"https://schema.org","@type":"Person","name":"Seyed Mohammadreza Hosseini","jobTitle":"Software Engineer & AI Researcher","email":"smrh1379@gmail.com","url":"https://smrh1379.github.io/","sameAs":["https://github.com/smrh1379","https://www.linkedin.com/in/seyed-mohammadreza-hosseini-8800b919a/"]}</script>
 </head>
 <body>
@@ -56,8 +56,10 @@
             <a class="cv" href="assets/Hosseini_CV.pdf?v=4" download="Seyed-Mohammadreza-Hosseini-CV.pdf"><svg class="icon " aria-hidden="true"><use href="#download"/></svg> Download CV</a>
           </div>
         </div>
-        <div class="sculpture" aria-live="polite">
+        <div class="sculpture" aria-live="off">
           <img src="assets/forms/ring.webp" width="1440" height="1440" alt="A twisted loop of graphite and gold fins" fetchpriority="high">
+          <img src="assets/forms/tower.webp" width="1440" height="1440" alt="A stack of graphite plates twisting around a gold core" fetchpriority="low" aria-hidden="true">
+          <img src="assets/forms/knot.webp" width="1440" height="1440" alt="Three interlocking folds of brass and graphite" fetchpriority="low" aria-hidden="true">
         </div>
         <div class="socials">
           <a href="https://github.com/smrh1379" aria-label="GitHub" target="_blank" rel="noreferrer"><svg class="icon " aria-hidden="true"><use href="#github"/></svg></a>
@@ -67,8 +69,11 @@
         </div>
         <div class="controls" role="group" aria-label="Sculpture gallery">
           <span class="position"><span id="slide">01</span><span class="track"></span>03</span>
-          <button class="round" aria-label="Previous sculpture"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="round" aria-label="Next sculpture"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round" id="rotation" aria-label="Pause slideshow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <button class="round" data-step="-1" aria-label="Previous sculpture"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="round" data-step="1" aria-label="Next sculpture"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
     </section>
