@@ -11,3 +11,8 @@ IBM Plex Mono
   Upstream package: https://github.com/IBM/plex/tree/master/packages/plex-mono
   License: Plex-OFL.txt (SIL Open Font License 1.1)
   Metadata check: regular weight.
+
+Instrument Serif
+  Files: InstrumentSerif-normal.woff2, InstrumentSerif-italic.woff2
+  Source: https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/files/ (Latin, 400)
+  License: InstrumentSerif-OFL.txt (SIL Open Font License 1.1)

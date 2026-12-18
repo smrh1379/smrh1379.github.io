@@ -12,50 +12,164 @@
   },
   "projects": [
     {
+      "id": "hooshafarin-platform",
+      "title": "Hooshafarin Platform",
+      "kind": "AI infrastructure",
+      "summary": "A multi-tenant gateway for streaming inference, usage billing and agent actions.",
+      "tags": [
+        "Rust",
+        "Python",
+        "PostgreSQL",
+        "Keycloak"
+      ],
+      "lede": "What happens if a customer disconnects halfway through a model response, or an agent loses its connection just after writing to a CRM?",
+      "sections": [
+        {
+          "title": "Tenant isolation",
+          "text": "I built Python and Rust services for organization membership and product access. Keycloak authenticates users through OpenID Connect. PostgreSQL row-level security keeps each tenant’s data isolated, and a transactional outbox propagates permission changes."
+        },
+        {
+          "title": "Billing after a disconnect",
+          "text": "I separated streaming from settlement. The gateway applies rate and concurrency limits, then streams model responses over server-sent events. If the client disconnects, the service can still collect the provider’s usage receipt. A recovery worker resumes interrupted settlements from a durable journal without double billing."
+        },
+        {
+          "title": "Safe retries for agents",
+          "text": "I designed a PostgreSQL command bridge for human-approved CRM actions. It checks permissions at execution time and records the result against the command ID. After a lost response, a retry returns the recorded result. Reusing the ID with a changed payload fails."
+        },
+        {
+          "title": "Verifying the boundary",
+          "text": "I tested the command bridge against Frappe and MariaDB in Docker. Replaying an approved request returned the same CRM lead, while a request from another organization was denied. I also implemented wallet API contracts and signed receipt verification in Go."
+        }
+      ],
+      "url": "https://platform.hooshafarin.ai/"
+    },
+    {
+      "id": "hoosh-cloud",
+      "title": "Hoosh Cloud",
+      "kind": "Cloud orchestration",
+      "summary": "A cloud control plane that turns a resource request into a verified deployment.",
+      "tags": [
+        "Python",
+        "Frappe",
+        "Next.js",
+        "Semaphore",
+        "MinIO"
+      ],
+      "lede": "I built a control plane that tracks a cloud workspace from the first resource recommendation to the moment a customer can sign in.",
+      "sections": [
+        {
+          "title": "Architect AI",
+          "text": "I designed the resource planner so a model can propose a configuration, but cannot provision it directly. The control plane checks regions, machine types, GPU options and OS images against the live catalog, then refreshes prices before the user reviews the plan."
+        },
+        {
+          "title": "Provisioning compute and storage",
+          "text": "I connected a Next.js portal to a Frappe control plane in Python. Each provisioning request carries an idempotency key, so retrying the request won’t dispatch a second job to Semaphore."
+        },
+        {
+          "title": "Recovering missing events",
+          "text": "A queued job doesn’t guarantee a usable workspace. I required a signed callback tied to the original request and carrying access details before showing the workspace as ready. If that callback goes missing, the control plane checks outstanding jobs against Semaphore to detect failures."
+        },
+        {
+          "title": "Storage accounting",
+          "text": "I reconciled each tenant’s storage ledger against object sizes in MinIO. Duplicate upload confirmations have no billing effect. Corrections appear as new entries, preserving the original usage history."
+        }
+      ],
+      "url": "https://hooshcloud.systemafarin.ir/"
+    },
+    {
+      "id": "sanadify",
+      "title": "Sanadify",
+      "kind": "Document AI",
+      "summary": "Document search with approval and access controls",
+      "tags": [
+        "Python",
+        "PostgreSQL",
+        "pgvector",
+        "RAG"
+      ],
+      "lede": "An employee loses access to a document. Can a cached AI answer still reveal what it says? I built the ingestion and retrieval pipeline for Sanadify, a document assistant in SystemAfarin.",
+      "sections": [
+        {
+          "title": "Review before retrieval",
+          "text": "I kept newly indexed passages out of search until a reviewer approved the document. The worker commits the processing receipt, passages, embeddings and review request in one transaction. A crash before commit leaves the job safe to retry."
+        },
+        {
+          "title": "Revoking access",
+          "text": "I tied policy changes to both search visibility and cache invalidation. I wrote integration tests for the case where a document gets its first restrictive policy after users have already received answers from it."
+        },
+        {
+          "title": "Checking citations",
+          "text": "The agent must cite passages it actually retrieved. I tested how the system handles fabricated citations and questions with no approved evidence. The runtime saves the answer, citations and final run state together, so a completed run always has a corresponding result."
+        }
+      ]
+    },
+    {
+      "id": "hoosh-eye",
+      "title": "Hoosh-Eye",
+      "kind": "On-premises computer vision",
+      "summary": "Real-time video inference and playback",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Redis",
+        "PostgreSQL",
+        "Frappe"
+      ],
+      "lede": "I designed the video pipeline around two different requirements. Operators need the freshest frame for a live preview and a durable record of the results when they review footage later.",
+      "sections": [
+        {
+          "title": "Keeping inference responsive",
+          "text": "I moved preview publishing off the inference thread. Each camera gets one pending snapshot in a bounded queue. If a newer frame arrives before the publisher catches up, it replaces the older one. A slow preview consumer won’t build up a backlog of stale frames."
+        },
+        {
+          "title": "Separating live and recorded data",
+          "text": "A background publisher sends snapshots to Redis. For recorded footage, the analysis worker reports progress and results through Redis while the API owns the persistent playback jobs and track records in PostgreSQL."
+        },
+        {
+          "title": "Handling late results",
+          "text": "I tested two races in the playback pipeline. A delayed update must never reopen a canceled job. If the track results arrive after the job status has already changed, the API still needs to save them."
+        }
+      ],
+      "url": "https://hoosheye.systemafarin.ir/"
+    },
+    {
       "id": "flowable-studio",
       "title": "Flowable Studio",
-      "kind": "Applied AI · Workflow systems",
-      "summary": "Turn a process described in Persian or English into a versioned, inspectable workflow.",
+      "kind": "Agent workflows",
+      "summary": "Bilingual process design with LangGraph and BPMN",
       "tags": [
         "LangGraph",
         "FastAPI",
         "React",
         "PostgreSQL"
       ],
-      "illustration": "flowable",
-      "featured": true,
-      "lede": "A process-design workspace that connects natural-language requests to executable BPMN, Java generation, and an auditable runtime.",
+      "lede": "I built a bilingual editor that turns a description of a business process into an executable Flowable diagram.",
       "sections": [
         {
-          "title": "The problem",
-          "text": "Business processes are often explained in everyday language, while execution requires precise, reviewable structure. The interface supports requests in both Persian and English and keeps the result available for inspection."
+          "title": "Generation and repair",
+          "text": "I split the LangGraph workflow into routing, generation, editing and validation. My XML validator catches structural issues such as missing conditions on decision branches. A repair agent gets the specific error and a bounded number of attempts to fix it."
         },
         {
-          "title": "The approach",
-          "text": "Specialized LangGraph agents route the intent, generate or edit BPMN, validate the process, and self-correct when checks fail. The workflow also generates Java for process implementation."
+          "title": "Review before execution",
+          "text": "I built graph layout and edge routing for the React editor. Reviewers can compare versions visually. FastAPI and PostgreSQL preserve the history and use locking to prevent concurrent edits from overwriting one another."
         },
         {
-          "title": "System design",
-          "text": "A React interface connects to Python and FastAPI services with PostgreSQL-backed version history. Flowable execution, runtime monitoring, and audit logging make each process change traceable."
-        },
-        {
-          "title": "Engineering focus",
-          "text": "Custom graph layout and edge routing reduce node collisions and keep generated process diagrams readable as they change."
+          "title": "Execution",
+          "text": "The workflow generates Java for process implementation. Flowable runs the process, with monitoring and audit logs for each change."
         }
       ]
     },
     {
       "id": "copper-observatory",
       "title": "Copper Observatory",
-      "kind": "Data engineering · Dashboard",
-      "summary": "A clear view over commodity and exchange-rate feeds, with the ingestion machinery made dependable.",
+      "kind": "Data engineering",
+      "summary": "Time-series ingestion and market dashboards",
       "tags": [
         "Python",
         "Celery",
         "Redis",
         "Next.js"
       ],
-      "illustration": "copper",
       "lede": "A data pipeline and dashboard for collecting, normalizing, and exploring commodity prices and exchange rates across sources.",
       "sections": [
         {
@@ -64,29 +178,49 @@
         },
         {
           "title": "Scheduled ingestion",
-          "text": "Celery workers use Redis for scheduled collection. PostgreSQL stores timestamped records so the dashboard can query a history rather than only the latest value."
+          "text": "Celery workers use Redis for scheduled collection. PostgreSQL stores timestamped records so the dashboard can show a history for each source."
         },
         {
-          "title": "Product surface",
+          "title": "Dashboard and API",
           "text": "A Next.js dashboard uses FastAPI endpoints for current and historical views. Docker services package the application and workers for consistent operation."
+        }
+      ],
+      "url": "https://copperonline.ir/"
+    },
+    {
+      "id": "dsm5-retrieval-qa",
+      "title": "DSM-5 retrieval QA",
+      "kind": "Applied AI · Retrieval",
+      "summary": "A team project evaluating retrieval, reranking and answer quality.",
+      "tags": [
+        "LangChain",
+        "FAISS",
+        "ColBERT",
+        "RAGAS"
+      ],
+      "lede": "A technical retrieval question-answering project over DSM-5 material, built to examine grounded retrieval and answer quality.",
+      "sections": [
+        {
+          "title": "Retrieval path",
+          "text": "LangChain and FAISS support retrieval, with ColBERT used for reranking the candidate context."
         },
         {
-          "title": "In this page",
-          "text": "The chart above is a local interaction demo with invented sample index values. It is not connected to Copper Observatory, a market feed, or real prices."
+          "title": "Evaluation",
+          "text": "RAGAS was used to evaluate faithfulness and context precision."
         }
-      ]
+      ],
+      "selected": false
     },
     {
       "id": "battery-soc-kan",
       "title": "Battery state estimation",
       "kind": "Research · Edge inference",
-      "summary": "QSR-aware Kolmogorov–Arnold Networks for battery state-of-charge estimation and dependable deployment.",
+      "summary": "Neural estimation under sensor faults and embedded timing constraints.",
       "tags": [
         "KAN",
         "ESP32-S3",
         "Reliability"
       ],
-      "illustration": "research",
       "lede": "Research at ESRLab, Sharif University of Technology, on battery state-of-charge estimation and fault-tolerant sensing.",
       "sections": [
         {
@@ -105,19 +239,19 @@
           "title": "Research setting",
           "text": "ESRLab, Sharif University of Technology · October 2023–Present · Supervisor: Alireza Ejlali. The associated manuscript is in preparation."
         }
-      ]
+      ],
+      "selected": false
     },
     {
       "id": "fault-tolerant-control",
       "title": "Fault-tolerant air–fuel control",
       "kind": "Control systems · Technical project",
-      "summary": "An active fault-tolerant neural controller with fault detection and isolation in MATLAB/Simulink.",
+      "summary": "A neural controller that detects and isolates faults in MATLAB and Simulink.",
       "tags": [
         "ANN",
         "MATLAB",
         "Simulink"
       ],
-      "illustration": "control",
       "lede": "A technical project on active fault-tolerant control of the air–fuel ratio using an artificial neural network.",
       "sections": [
         {
@@ -132,43 +266,22 @@
           "title": "Implementation",
           "text": "The system was modeled and evaluated in MATLAB/Simulink, with fault detection, isolation, and active response considered as parts of the control design."
         }
-      ]
-    },
-    {
-      "id": "dsm5-retrieval-qa",
-      "title": "DSM-5 retrieval QA",
-      "kind": "Applied AI · Retrieval",
-      "summary": "A retrieval-based question-answering prototype with reranking and explicit retrieval-quality evaluation.",
-      "tags": [
-        "LangChain",
-        "FAISS",
-        "ColBERT",
-        "RAGAS"
       ],
-      "illustration": "retrieval",
-      "lede": "A technical retrieval question-answering project over DSM-5 material, built to examine grounded retrieval and answer quality.",
-      "sections": [
-        {
-          "title": "Retrieval path",
-          "text": "LangChain and FAISS support retrieval, with ColBERT used for reranking the candidate context."
-        },
-        {
-          "title": "Evaluation",
-          "text": "RAGAS was used to evaluate faithfulness and context precision."
-        },
-        {
-          "title": "Scope",
-          "text": "This was a technical project rather than a clinical product or service."
-        }
-      ]
+      "selected": false
     }
   ],
   "experience": [
     {
       "title": "AI Software Engineer",
+      "organization": "Hooshafarin",
+      "date": "May 2026 — Present",
+      "details": "I design multi-tenant AI services and cloud provisioning workflows. My work spans streaming inference, access control, usage billing, document retrieval and on-premises video analytics."
+    },
+    {
+      "title": "AI Software Engineer",
       "organization": "Rasha Mehr Nikan",
-      "date": "October 2025–Present",
-      "details": "Build Flowable Studio for Persian- and English-language BPMN generation and editing, plus Copper Observatory for commodity and exchange-rate data ingestion and exploration. Work spans Python, FastAPI, React, PostgreSQL, LangGraph, Next.js, Celery, Redis, Playwright, and Docker."
+      "date": "Oct 2025 — May 2026",
+      "details": "I built Flowable Studio’s bilingual process editor and the ingestion pipeline for Copper Observatory, from scheduled collection to historical queries."
     }
   ],
   "research": [
@@ -190,10 +303,9 @@
       "organization": "QCRI / Sharif University of Technology · Remote",
       "date": "October 2024–Present",
       "supervisor": "Supervisor: Ehsaneddin Asgari",
-      "description": "Training a neural model to represent sign-language motion and preparing data for supervised fine-tuning of vision-language models (VLMs), using SMPL-X body representations.",
+      "description": "I’m training a variational autoencoder to convert continuous sign-language motion into discrete tokens for vision-language models. I also prepare SMPL-X motion data for supervised fine-tuning.",
       "question": "How might language and visual models support sign-language recognition and generation while representing spatial gesture?",
-      "method": "Training a neural model to represent sign-language motion and preparing data for supervised fine-tuning of vision-language models (VLMs), using SMPL-X body representations.",
-      "contribution": "Training a neural model to represent sign-language motion and preparing data for supervised fine-tuning of vision-language models (VLMs), using SMPL-X body representations.",
+      "method": "I’m training a variational autoencoder to convert continuous sign-language motion into discrete tokens for vision-language models. I also prepare SMPL-X motion data for supervised fine-tuning.",
       "status": "Ongoing · October 2024–present"
     },
     {
@@ -205,7 +317,7 @@
       "description": "Investigated D3QN-based UAV navigation in AirSim, benchmarked reinforcement-learning algorithms, and refined the navigation reward function. Completed the undergraduate thesis project within six months and received full marks for the thesis.",
       "question": "How can reinforcement-learning agents learn useful navigation policies for simulated UAV flight?",
       "method": "Implemented Dueling Double Deep Q-Network (D3QN) navigation in Microsoft AirSim and benchmarked alternative reinforcement-learning algorithms.",
-      "contribution": "Refined the navigation reward function, selected AirSim after prior Webots coursework, and completed the undergraduate thesis project within six months; received full marks for the thesis.",
+      "contribution": "I refined the navigation reward function and completed the undergraduate thesis in six months, earning full marks.",
       "status": "Completed · February 2023"
     }
   ],
@@ -279,10 +391,15 @@
   ],
   "skills": [
     "Python",
-    "MATLAB",
-    "C++",
-    "SQL",
-    "JavaScript",
+    "Rust",
+    "Go",
+    "PostgreSQL",
+    "Keycloak",
+    "OIDC",
+    "SSE",
+    "Frappe",
+    "Semaphore",
+    "MinIO",
     "PyTorch",
     "TensorFlow",
     "Keras",
@@ -291,34 +408,69 @@
     "Pandas",
     "OpenCV",
     "ONNX Runtime",
-    "Simulink",
-    "AirSim",
-    "Webots",
-    "ESP32-S3",
-    "Keil",
-    "Proteus",
-    "Quartus",
-    "VHDL",
-    "Verilog",
     "LangGraph",
     "LangChain",
     "RAG",
     "FAISS",
     "ColBERT",
     "RAGAS",
+    "pgvector",
+    "MATLAB",
+    "Simulink",
+    "ESP32-S3",
+    "Keil",
+    "Proteus",
+    "Quartus",
+    "VHDL",
+    "Verilog",
+    "React",
+    "Next.js",
     "FastAPI",
-    "PostgreSQL",
     "TimescaleDB",
     "Celery",
     "Redis",
     "Playwright",
     "Docker",
-    "Git"
+    "Git",
+    "DuckDB",
+    "PHP",
+    "WordPress",
+    "C++",
+    "SQL",
+    "JavaScript",
+    "AirSim",
+    "Webots"
   ],
   "technicalAbilities": [
     {
+      "title": "Software architecture & AI platforms",
+      "description": "Design tenant boundaries, authorization, streaming APIs and recovery paths for distributed jobs. My integration design work also covers the Model Context Protocol (MCP).",
+      "tools": [
+        "Python",
+        "Rust",
+        "Go",
+        "PostgreSQL",
+        "Keycloak",
+        "OIDC",
+        "SSE",
+        "Frappe",
+        "Semaphore",
+        "MinIO"
+      ],
+      "evidence": [
+        {
+          "projectId": "hooshafarin-platform",
+          "label": "Hooshafarin Platform"
+        },
+        {
+          "projectId": "hoosh-cloud",
+          "label": "Hoosh Cloud"
+        }
+      ]
+    },
+    {
       "title": "Machine learning & language systems",
-      "description": "Design and evaluate neural and retrieval workflows, from model pipelines to agent-led process generation and grounded question answering.",
+      "description": "I build document assistants that enforce permissions, design agent workflows, and separate live video inference from slower preview and playback processing.",
       "tools": [
         "PyTorch",
         "TensorFlow",
@@ -333,25 +485,30 @@
         "RAG",
         "FAISS",
         "ColBERT",
-        "RAGAS"
+        "RAGAS",
+        "pgvector"
       ],
       "evidence": [
         {
-          "projectId": "dsm5-retrieval-qa",
-          "label": "DSM-5 retrieval QA"
+          "projectId": "sanadify",
+          "label": "Sanadify"
+        },
+        {
+          "projectId": "hoosh-eye",
+          "label": "Hoosh-Eye"
         },
         {
           "projectId": "flowable-studio",
           "label": "Flowable Studio"
         },
         {
-          "projectId": "battery-soc-kan",
-          "label": "Battery estimation research"
+          "projectId": "dsm5-retrieval-qa",
+          "label": "DSM-5 retrieval QA"
         }
       ]
     },
     {
-      "title": "Dependable embedded & control",
+      "title": "Embedded systems & control",
       "description": "Model control behavior, study fault response, and implement neural inference for embedded systems with explicit timing constraints.",
       "tools": [
         "MATLAB",
@@ -376,10 +533,10 @@
     },
     {
       "title": "Data & software systems",
-      "description": "Build API-backed applications and data paths that collect, normalize, schedule, store, and expose records for inspection.",
+      "description": "I build data pipelines for time-series dashboards, versioned workflows and cloud services that can recover after an interrupted request.",
       "tools": [
-      "React",
-      "Next.js",
+        "React",
+        "Next.js",
         "FastAPI",
         "PostgreSQL",
         "TimescaleDB",
@@ -387,12 +544,19 @@
         "Redis",
         "Playwright",
         "Docker",
-        "Git"
+        "Git",
+        "DuckDB",
+        "PHP",
+        "WordPress"
       ],
       "evidence": [
         {
           "projectId": "copper-observatory",
           "label": "Copper Observatory"
+        },
+        {
+          "projectId": "hoosh-cloud",
+          "label": "Hoosh Cloud"
         },
         {
           "projectId": "flowable-studio",
@@ -401,7 +565,7 @@
       ]
     },
     {
-      "title": "Programming & simulation foundation",
+      "title": "Programming & simulation",
       "description": "Move between implementation and simulation across software, reinforcement-learning benchmarks, and hardware-oriented systems work.",
       "tools": [
         "Python",
@@ -409,7 +573,8 @@
         "SQL",
         "JavaScript",
         "AirSim",
-        "Webots"
+        "Webots",
+        "PHP"
       ],
       "evidence": [
         {

@@ -1,0 +1,195 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontawesome5}
+\usepackage{charter}
+\usepackage{accsupp}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\DeclareRobustCommand{\readable}[2]{\BeginAccSupp{method=escape,ActualText={#1}}#2\EndAccSupp{}}
+\usepackage{fancyhdr}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Hosseini}
+\fancyfoot[R]{\footnotesize\thepage}
+\setlength{\footskip}{18pt}
+
+\urlstyle{same}
+\hypersetup{pdftitle={Seyed Mohammadreza Hosseini - AI Platform Engineer},pdfauthor={Seyed Mohammadreza Hosseini}}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\cvsection}[1]{\section{\texorpdfstring{\readable{#1}{#1}}{#1}}}
+\begin{document}
+
+\begin{center}
+    \readable{Seyed Mohammadreza Hosseini}{\textbf{\Huge \scshape Seyed Mohammadreza Hosseini}} \\ \vspace{1pt}
+    \small AI Platform Engineer $|$ Software Architecture and Distributed Systems \\ \vspace{2pt}
+    \small \readable{}{\faPhone} \ +98 912 034 2792 $|$
+    \href{mailto:smrh1379@gmail.com}{\readable{}{\faEnvelope} \ \underline{smrh1379@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/seyed-mohammadreza-hosseini-8800b919a/}{\readable{}{\faLinkedin} \ \underline{LinkedIn}} $|$
+    \href{https://github.com/smrh1379}{\readable{}{\faGithub} \ \underline{smrh1379}} $|$
+    \href{https://smrh1379.github.io/}{\underline{Portfolio}}
+\end{center}
+
+\cvsection{Profile}
+\resumeSubHeadingListStart
+  \resumeItem{I design multi-tenant AI platforms and the APIs that agents use to act on business data. I build streaming inference services, retrieval pipelines, and agent workflows in Python. My focus is keeping actions authorized and billing accurate when requests time out, permissions change, or clients disconnect.}
+\resumeSubHeadingListEnd
+
+\cvsection{Software Engineering Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading{Hooshafarin}{May 2026 -- Present}{AI Software Engineer}{Tehran, Iran}
+
+  \resumeProjectHeading{\textbf{Hooshafarin Platform} $|$ \emph{AI gateway and multi-tenant services}}{\href{https://platform.hooshafarin.ai/}{\underline{platform.hooshafarin.ai}}}
+  \resumeItemListStart
+    \resumeItem{\textbf{Streaming inference.} Implemented asynchronous request handling, rate limits, and concurrency controls for an AI gateway. Streamed model responses over server-sent events (SSE) and tracked token usage for billing.}
+    \resumeItem{\textbf{Usage and settlement.} Separated response delivery from wallet settlement. If a client disconnects midstream, the gateway can still collect the provider's usage receipt. A recovery worker uses a durable journal to resume interrupted settlements without charging twice.}
+    \resumeItem{\textbf{Tenant isolation.} Built Python and Rust services for organization membership and product access. Integrated Keycloak through OpenID Connect, isolated tenant data with PostgreSQL row-level security, and used a transactional outbox to propagate permission changes.}
+    \resumeItem{\textbf{Agent actions.} Designed a PostgreSQL command bridge that rechecks permissions when queued work executes. After a lost CRM response, retries return the original receipt. The bridge rejects a reused command ID if the payload has changed.}
+    \resumeItem{\textbf{Integration testing.} Tested a human-approved agent action in Docker. Replaying the command returned the same CRM lead in Frappe. Access from another organization was denied.}
+    \resumeItem{\textbf{Go service contracts.} Implemented wallet API contracts and verification of signed authorization receipts in Go. Tested expiration, revocation, and replay protection.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{Hoosh Cloud} $|$ \emph{Cloud control plane and AI-assisted provisioning}}{\href{https://hooshcloud.systemafarin.ir/}{\underline{hooshcloud.systemafarin.ir}}}
+  \resumeItemListStart
+    \resumeItem{\textbf{Provisioning.} Built a Python control plane in Frappe and a Next.js portal for compute and storage. Used idempotency keys to prevent duplicate jobs and bound each signed callback to its provisioning request.}
+    \resumeItem{\textbf{Recovery.} Reconciled outstanding jobs with Semaphore to detect failures when callbacks went missing. Required a verified callback carrying access details before marking a workspace ready.}
+    \resumeItem{\textbf{Architect AI.} Separated the model's recommendations from execution. Checked proposed configurations against available regions, machine types, GPU options, and operating system images, then refreshed prices from the live catalog before user review.}
+    \resumeItem{\textbf{Storage metering.} Compared each tenant's storage ledger with actual object sizes in MinIO. Ignored duplicate upload confirmations and appended corrections to preserve the billing history.}
+  \resumeItemListEnd
+
+  \resumeSubheading{Rasha Mehr Nikan}{Oct 2025 -- May 2026}{AI Software Engineer}{Tehran, Iran}
+  \resumeItemListStart
+    \resumeItem{\textbf{Flowable Studio.} Built a LangGraph and FastAPI application that turns Persian and English process descriptions into editable, executable BPMN workflows. Routed requests to agents for generation, editing, and validation.}
+    \resumeItem{\textbf{Validation and repair.} Wrote an XML validator that catches structural errors such as missing conditions on decision branches. Passed each error back to a correction agent and bounded the number of retries.}
+    \resumeItem{\textbf{Workflow execution.} Integrated the React editor with PostgreSQL for version history and with Flowable for execution and monitoring. Added visual comparisons and edit locks to prevent conflicting changes.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\cvsection{Technical Skills}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Software architecture} \quad Multi-tenant services, API gateways, idempotent operations, transactional outbox, asynchronous processing, authorization, Model Context Protocol (MCP) integration design}
+  \resumeItem{\textbf{Backend engineering} \quad Python, FastAPI, asyncio, Go, Rust (basic), SQL, PostgreSQL, Redis, Docker, Git}
+  \resumeItem{\textbf{AI systems} \quad LLM inference, LangGraph, LangChain, RAG, vector search, FAISS, ColBERT, RAGAS, PyTorch}
+  \resumeItem{\textbf{Infrastructure and testing} \quad Keycloak, OpenID Connect, MinIO, Semaphore, integration and regression tests}
+\resumeSubHeadingListEnd
+
+\newpage
+\cvsection{Selected Engineering Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{\textbf{Sanadify} $|$ \emph{Python, PostgreSQL, pgvector}}{SystemAfarin}
+  \resumeItemListStart
+    \resumeItem{Built a document QA pipeline that keeps new content out of search until a reviewer approves it. Committed the ingestion receipt, indexed chunks and review request together so a retry cannot create a second review.}
+    \resumeItem{Stored answers, citations and the final agent state in one transaction. Tested citation rejection and cache invalidation when document permissions change.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{Hoosh-Eye} $|$ \emph{Python, FastAPI, Redis, PostgreSQL}}{\href{https://hoosheye.systemafarin.ir/}{\underline{hoosheye.systemafarin.ir}}}
+  \resumeItemListStart
+    \resumeItem{Decoupled live camera previews from model inference. A bounded queue keeps only the latest pending frame per camera, while a background worker publishes snapshots to Redis.}
+    \resumeItem{Reconciled playback results with durable job state so late worker updates cannot reopen canceled jobs.}
+  \resumeItemListEnd
+
+  \resumeProjectHeading{\textbf{Copper Observatory} $|$ \emph{Python, Celery, Redis, PostgreSQL}}{\href{https://copperonline.ir/}{\underline{copperonline.ir}}}
+  \resumeItemListStart
+    \resumeItem{Built a pipeline for commodity prices and exchange rates. Scheduled collection with Celery and Redis, normalized data from APIs and browser-based sources, and stored timestamped observations in PostgreSQL.}
+    \resumeItem{Exposed current and historical prices through FastAPI for a Next.js dashboard.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\cvsection{Education}
+\resumeSubHeadingListStart
+    \resumeSubheading
+      {Sharif University of Technology}{Tehran, Iran}
+      {MSc in Computer Engineering $|$ \textbf{GPA: 18.8/20}}{Sep 2023 -- Sep 2026}
+      \resumeItemListStart
+        \resumeItem{\textbf{Specialization} \quad Computer Architecture. Coursework included Cyber-Physical Systems (18.7/20), Fault-Tolerant Systems Design (19.7/20), Advanced Operating Systems (19.8/20) and Natural Language Processing (19/20).}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Shahid Beheshti University}{Tehran, Iran}
+      {BSc in Computer Engineering $|$ \textbf{GPA: 17.69/20}}{Sep 2018 -- Feb 2023}
+      \resumeItemListStart
+        \resumeItem{Selected coursework included Embedded and Real-Time Systems (20/20), Neural Networks (19.3/20), Fundamentals of Robotics (19/20), Artificial Intelligence (18.54/20) and Computer Vision (17.75/20).}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\cvsection{Selected Research}
+\resumeSubHeadingListStart
+  \resumeSubheading{Embedded Systems Research Lab (ESRLab)}{Oct 2023 -- Present}
+    {Research Assistant $|$ MSc research with Dr. Alireza Ejlali}{Sharif University of Technology}
+  \resumeItemListStart
+    \resumeItem{Developed neural networks to estimate battery state of charge from time-series data. Evaluated the models under 14 simulated sensor fault types and used validity masks to handle unreliable inputs.}
+    \resumeItem{Measured end-to-end inference latency on an ESP32-S3 in a hardware-in-the-loop study. Both models met all 51 sampling deadlines, with 95th-percentile latencies of 15.61 and 49.86 ms including data transfer.}
+  \resumeItemListEnd
+  \resumeSubheading{QCRI / Sharif University of Technology}{Oct 2024 -- Present}
+    {Research Assistant $|$ Dr. Ehsaneddin Asgari}{Remote}
+  \resumeItemListStart
+    \resumeItem{Training a variational autoencoder to convert continuous sign-language motion into discrete tokens for vision-language modeling.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\cvsection{Teaching Experience}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Sharif University of Technology} \hfill Jan 2024 -- Aug 2025\\
+    Taught the Digital Circuit Design Lab and assisted courses in operating systems, computer architecture, and fault-tolerant systems.}
+  \resumeItem{\textbf{Amirkabir University of Technology} \quad Teaching Assistant, Artificial Intelligence \hfill Jan -- Aug 2025}
+\resumeSubHeadingListEnd
+
+\cvsection{Training and Qualifications}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{English proficiency} \quad TOEFL iBT 108/120 (Reading 29, Listening 30, Speaking 23, Writing 26). \hfill Oct 2025}
+  \resumeItem{\textbf{Deep Learning Specialization} \quad DeepLearning.AI \hfill 2023}
+  \resumeItem{\href{https://www.coursera.org/account/accomplishments/verify/YW7RXEACR9UZ}{\underline{AI for Medical Diagnosis}} (DeepLearning.AI) \quad$\vert$\quad \href{https://www.datacamp.com/completed/statement-of-accomplishment/course/20d7211e952506c54c8e2cf46189e4e4354aa51d}{\underline{Introduction to Deep Learning with PyTorch}} (DataCamp) \hfill 2024}
+\resumeSubHeadingListEnd
+\end{document}
