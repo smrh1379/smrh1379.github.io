@@ -51,7 +51,7 @@
       }
     }
     const pivot = lo.map((v,i)=>(v+hi[i])/2);
-    const extent = Math.max(hi[0]-lo[0],hi[2]-lo[2]) * (tower ? .545 : .57);
+    const extent = Math.max(hi[0]-lo[0],hi[2]-lo[2]) * (tower ? .558 : .575);
     return {name, count, seconds:0, plates:new Float32Array(plates), pivot, extent, bevel:tower ? .023 : .013};
   }
 
@@ -175,15 +175,18 @@
     gl.useProgram(program);
     return program;
   }
-  function orientation(name, seconds) {
+  function orientation(name, seconds, tiltX, tiltY) {
+    // Apply pointer tilt in camera space so right and down stay consistent
+    // regardless of which way each sculpture is turning.
+    const lean = v => rz(tiltX)(rx(tiltY)(v));
     if (name==="tower") {
       // Spin around the stack's tilted spine, not the screen vertical.
-      return axes.flatMap(v => towerBasis(rz(seconds*.083)(rx(-.39)(ry(-.02)(v)))));
+      return axes.map(v => towerBasis(rz(seconds*.083)(rx(-.39)(ry(-.02)(v))))).flatMap(lean);
     }
     const direction = name==="knot" ? -1 : 1;
     const yaw = direction*.36*sin(seconds*.21);
     const roll = direction*.13*sin(seconds*.26);
-    return axes.flatMap(v => ry(roll)(rz(yaw)(rx(.10*sin(seconds*.33))(v))));
+    return axes.map(v => ry(roll)(rz(yaw)(rx(.10*sin(seconds*.33))(v)))).flatMap(lean);
   }
 
   function setup(host, images, onLost) {
@@ -218,9 +221,32 @@
     let active, raf, lastTime, running = false;
     let resolution = 1.8, slowFrames = 0;
 
+    const hero = host.closest(".hero");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let tiltX = 0, tiltY = 0, targetX = 0, targetY = 0;
+
+    function followPointer(event) {
+      if (!running || event.pointerType !== "mouse" || reduced.matches) return;
+      const box = canvas.getBoundingClientRect();
+      const radius = Math.min(box.width, box.height) / 2;
+      if (!radius) return;
+      const x = (event.clientX - box.left - box.width / 2) / radius;
+      const y = (event.clientY - box.top - box.height / 2) / radius;
+      // Soft limits keep the tilt subtle even over the text side of the hero.
+      targetX = .14 * Math.tanh(x);
+      targetY = .11 * Math.tanh(y);
+    }
+    function centerPointer() {
+      targetX = targetY = 0;
+    }
+    hero.addEventListener("pointermove", followPointer);
+    hero.addEventListener("pointerleave", centerPointer);
+    hero.addEventListener("pointercancel", centerPointer);
+    window.addEventListener("blur", centerPointer);
+
     function draw() {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix3fv(turn,false,orientation(active.name,active.seconds));
+      gl.uniformMatrix3fv(turn,false,orientation(active.name,active.seconds,tiltX,tiltY));
       gl.drawElementsInstanced(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0,active.count);
     }
 
@@ -228,7 +254,11 @@
       if (lastTime === undefined || now-lastTime >= 1000/60-1) {
         if (lastTime !== undefined) {
           const delta = now-lastTime;
-          active.seconds += Math.min(delta,160)/1000;
+          const dt = Math.min(delta,160);
+          active.seconds += dt/1000;
+          const ease = 1 - Math.exp(-dt / 165);
+          tiltX += (targetX - tiltX) * ease;
+          tiltY += (targetY - tiltY) * ease;
           // Trade extra antialiasing for motion smoothness on slower devices.
           slowFrames = delta>46 ? slowFrames+1 : Math.max(0,slowFrames-1);
           if (slowFrames>=20 && resolution>1) {
@@ -282,6 +312,7 @@
       if (gl.isContextLost()) value = false;
       if (value===running) return;
       running = value;
+      if (!running) centerPointer();
       cancelAnimationFrame(raf);
       lastTime = undefined;
       if (running) raf = requestAnimationFrame(tick);
@@ -291,6 +322,10 @@
     canvas.addEventListener("webglcontextlost", () => {
       play(false);
       observer.disconnect();
+      hero.removeEventListener("pointermove", followPointer);
+      hero.removeEventListener("pointerleave", centerPointer);
+      hero.removeEventListener("pointercancel", centerPointer);
+      window.removeEventListener("blur", centerPointer);
       host.classList.remove("rendering");
       onLost();
       canvas.remove();
